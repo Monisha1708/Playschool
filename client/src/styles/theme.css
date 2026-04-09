@@ -1,0 +1,80 @@
+
+/* Kid-friendly CSS3 theme for Gurukulam PlaySchool */
+:root {
+  --primary: #22b8cf; /* teal */
+  --secondary: #ffd43b; /* yellow */
+  --accent: #845ef7; /* soft purple */
+  --bg: #f8fbfd;
+  --text: #22303a;
+  --muted: #6b7785;
+  --card: #ffffff;
+  --success: #2f9e44;
+  --danger: #e03131;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-rounded, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: white;
+}
+
+.container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+.header {
+  position: sticky; top: 0; z-index: 50;
+  background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.9) 100%);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  backdrop-filter: saturate(140%) blur(6px);
+}
+.navbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 8px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand img { width: 40px; height: 40px; }
+.brand .name { font-weight: 800; letter-spacing: 0.5px; color: var(--primary); font-size: 42px; }
+
+.navlinks { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+.navlinks a { text-decoration: none; color: var(--text); padding: 8px 12px; border-radius: 18px; font-weight: 500; font-size: 16px; transition: all 0.2s ease; border: 1px solid transparent; }
+.navlinks a.active, .navlinks a:hover { background: var(--secondary); color: #3a2e00; border-color: var(--secondary); transform: translateY(-1px); box-shadow: 0 2px 8px rgba(255, 212, 59, 0.2); }
+
+.main { padding: 0; }
+.footer { background: #fff; border-top: 1px solid rgba(0,0,0,0.06); padding: 24px 0; margin-top: 24px; }
+.footer small { color: var(--muted); }
+
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+.card { background: var(--card); border-radius: 16px; padding: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.05); }
+.card h3 { margin-top: 0; }
+
+.btn { appearance: none; border: none; padding: 10px 16px; border-radius: 12px; background: var(--primary); color: white; font-weight: 700; cursor: pointer; }
+.btn.secondary { background: var(--accent); }
+.btn.ghost { background: #fff; color: var(--text); border: 1px solid rgba(0,0,0,0.08); }
+.btn.success { background: var(--success); }
+.btn.danger { background: var(--danger); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.input, .select, .textarea {
+  width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.1);
+  background: #fff; font-size: 14px; color: var(--text);
+}
+.label { font-weight: 700; font-size: 13px; color: var(--muted); margin-bottom: 6px; display: inline-block; }
+
+.kid-hero {
+  background: white;
+  border-radius: 24px; padding: 24px; display: grid; gap: 12px;
+}
+
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.gallery-item { border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid rgba(0,0,0,0.06); }
+.gallery-item img, .gallery-item video, .gallery-item iframe { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { border-bottom: 1px solid rgba(0,0,0,0.06); padding: 10px; text-align: left; }
+.table th { color: var(--muted); font-size: 13px; }
+
+@keyframes floaty { from { transform: translateY(0); } 50% { transform: translateY(-6px);} to { transform: translateY(0);} }
+.floaty { animation: floaty 4s ease-in-out infinite; }
+
+@media (max-width: 768px) {
+  .navlinks { overflow-x: auto; }
+}
